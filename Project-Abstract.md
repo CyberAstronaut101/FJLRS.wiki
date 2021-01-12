@@ -1,0 +1,40 @@
+# Fay Jones Lab Request System
+
+CSCE Capstone I (F2020) and CSCE Capstone II (S2021) project.
+
+Team Members:
+*  Elliot Mason
+*  Aaron Faubion
+*  Tanner Paschal
+*  Matthew Brooke
+*  Zachary Thiher
+
+# Overview
+
+The Fay Jones School of Architecture has a fully-fledged build lab that includes a woodshop, laser routers, CNC routers, and 3D printers that architecture students can use in the basement of the Fay Jones building. During the COVID-19 pandemic the lab adapted, allowing students to submit job requests over email. This has led to problems like delays in job returns or miscommunications between shifts about what is required resulting in materials being wasted. Currently the lab utilizes R&R booking software where students can just sign up for time slots for the various machines in the lab. There are other functions, but since the software was initially intended to be used for library resource scheduling, many of the paid functions that are provided in the software are not being fully utilized. 
+
+ Initially this project aims to provide a minimum viable solution that will operate as a ticketing system, allowing students to register and submit job files to act as a replacement to the current emailing workflow. We are utilizing the MEAN (MongoDB, Express.js, Angular, Node.js) stack to develop a SPA (Single Page Application) and then deploying the Docker image to GCP (Google Cloud Platform). The initial scope of this project is to create a 3D print job management system, but there is a stretch goal to implement some sort of resource scheduling capabilities which would make this project a potential candidate to replace R&R, reducing licensing costs to the lab. 
+
+# Problem
+
+Currently the build lab space has had to adapt due to COVID-19, not allowing students into the lab spaces to do laser cutting or 3D printing. The laser cutters allow for students to load Adobe Illustrator files and then cut, score, or etch their designs onto a variety of materials to get precision cuts for when they are building their models. Because of the changes, lab technicians now accept the illustrator files over email, along with what type of material they need the design cut on.  
+
+Regarding 3D printers, normally the student would come in for a consultation and the tech would identify any problems within the file and recommend changes, before slicing and printing. The current queue system for 3D print jobs includes a Google forms page that propagates an excel sheet with the job name and basic details, where the student tech is responsible for ensuring that the correct information is recorded. This method fails to accommodate multiple files per job, so the workflow ends up requiring the student tech to re-enter the same information on multiple forms for each individual file.  
+
+Regarding the remote laser cutter jobs, often there are upwards of 10 files that need to be individually cut resulting in lots of front-end work just to get the records on the excel sheet. Then even more work is needed to make sure that the files are saved in correct locations on Box so that the next shift workers can find the files. File storage is another potential problem because if the previous technicians do not put all the files exactly where they need to be, there can be problems in the next shift trying to locate the files. This could lead to delays in the jobs being processed.  
+
+Using email as the primary file transfer medium also comes with its own problems. In large jobs with many files, multiple emails might be needed to transfer the entirety of the job files. One of the drawbacks of using email for file transmission is that only the initial emails have the job files. If a student tech needs to download files, they must search for the first email that contained the job files. The lab utilizes Box as backend storage for project files and requires manually creating folders and enforcing an organizational structure.  
+
+In the past, there have been surges with the demand for 3D printing. With the current email-based system, there are lots of mix-ups and other problems like things not getting printed in time. Without our straight-forward ticket system, jobs are lost in inboxes, and without a dedicated place for 3D jobs, everything is confusing – both for the student and the student technicians.  
+
+# Objective
+
+The main objective, to complete a minimum viable product, is to create a ticketing system that will aid in organizing the job submissions. This application will implement a user management system, job tracking, and integration with the 3D printers by using Raspberry Pi computers running OctoPi. This ticket tracking system will allow students and lab technicians to communicate changes and share project files, as well as calculating and generating invoices automatically. Students do have to pay for the time and materials that are used in their jobs, so the invoices act as both a receipt system as well as a tracking system throughout the job. Additionally, there are sometimes requests that come from external sources like other architecture firms in the area, and there is an additional invoice with different prices. The application itself utilizes the Angular framework to create a seamless SPA (Single Page Application) in a web browser. In addition to a just a web client, the app will be responsive and render correctly on various mobile devices.  
+
+# Design
+
+Initially, we are going to implement a user system. For this application, we are going to have three user roles; student, staff, and admin. Students will have the role of student, student lab technicians will have staff roles, and the full-time staff at the lab will have the admin role. For the user management system, users will be able to create accounts and be able to reset their password without staff intervention. After this application is fully integrated, we would like to work with UARK IT to allow for AD (Active Directory) authentication so that native uark accounts can be used to sign into the application. The different user roles within the application will limit what users can do, where staff functions like closing job tickets, commenting, and updating invoices will be restricted to the staff and admin roles. Student user roles should allow for job submission and commenting and closing tickets that that user owns.  
+
+Within the application there will be a ticket module, where users will be able to interact with the ticketing system. Student roles should be allowed to submit new job tickets, interact with the comments from staff, and manage the files that have been submitted on the ticket. Staff and admin roles should be able to add comments to the ticket, update the ticket status, and close out tickets once they have been completed. Additionally, staff and admin roles should be able to interact with the OctoPrint interfaces running on the Raspberry Pi computers in order to start, stop, or pause print jobs on the 3D printers. Additionally, OctoPrint has the capability to present livestreams of the print jobs in action, so once the ticket is updated to a “in progress” state, the student will be able to view the livestream of their jobs being printed. The main goal within the ticketing module is to create a user interface to allow for job submission, and a module that will list owned tickets and allow users to interact with the ticket. After there is a mature ticketing system implemented, we have a stretch goal to implement a resource scheduler. For the resource scheduler module, this will allow students to schedule time slots for the laser cutters when the lab space resumes in person appointments. Currently the lab space is utilizing R&R which is a library software. However, this paid software has many features that simply do not have a place within the build lab, and result in the lab paying for a license that is not fully being utilized. Once we implement a resource schedule, we open the cost for the license to be re-invested in other areas within the lab.  
+
+
